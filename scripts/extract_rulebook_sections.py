@@ -50,6 +50,9 @@ OUT_PATH = REPO_ROOT / "data" / "rulebook" / "sections.json"
 # Lines that are page furniture, not content: bare chapter letter, bare dotted
 # section number (running header), bare integer (page number).
 _JUNK_LINE = re.compile(r"^(?:[A-Z]{1,2}|\d+\.\d+|\d{1,3})$")
+# A map-illustration hex label ("A7", "GG10") and a line made only of them.
+_HEX_LABEL = re.compile(r"^[A-Z]{1,2}\d{1,2}$")
+_HEX_ROW = re.compile(r"^(?:[A-Z]{1,2}\d{1,2}\s+)+[A-Z]{1,2}\d{1,2}$")
 
 
 def numeric_id(section: str) -> str:
@@ -58,7 +61,8 @@ def numeric_id(section: str) -> str:
 
 
 def clean_lines(text: str) -> str:
-    return "\n".join(ln for ln in text.splitlines() if not _JUNK_LINE.match(ln.strip()))
+    return "\n".join(ln for ln in text.splitlines()
+                     if not _JUNK_LINE.match(ln.strip()) and not _HEX_ROW.match(ln.strip()))
 
 
 def page_column_text(page, top_min: float = None, top_max: float = None) -> str:
@@ -81,10 +85,27 @@ def page_column_text(page, top_min: float = None, top_max: float = None) -> str:
         words = [w for w in words if w["top"] >= top_min]
     if top_max is not None:
         words = [w for w in words if w["top"] <= top_max]
+    # Embedded map illustrations carry hex-grid labels ("A7", "Q7") that can
+    # sit far outside the page (x from -150 to 1400 on A10's page 66). They're
+    # clipped and invisible, but extract_words() still returns them, and they
+    # dragged the computed midpoint off the page so both columns merged into
+    # one and section slices were cut short (e.g. A10.51 ended at "while").
+    # Drop off-page words (using the page's own bbox, not 0..width: some pages
+    # have a ~48pt x-offset). When an illustration spills off the page, its
+    # on-page hex labels still reach past the text columns, so ignore them when
+    # finding the column range on those pages only (full-page forms like G11's
+    # Cave Complex record sheet need their labels counted to stay intact).
+    bx0, _, bx1, _ = page.bbox
+    on_page = [w for w in words if w["x0"] >= bx0 - 1 and w["x1"] <= bx1 + 1]
+    spilled = len(on_page) < len(words)
+    words = on_page
     if not words:
         return ""
-    cx0 = min(w["x0"] for w in words)
-    cx1 = max(w["x1"] for w in words)
+    body = words
+    if spilled:
+        body = [w for w in words if not _HEX_LABEL.match(w["text"])] or words
+    cx0 = min(w["x0"] for w in body)
+    cx1 = max(w["x1"] for w in body)
     mid = (cx0 + cx1) / 2
     cols = ([], [])
     for w in words:
@@ -119,7 +140,7 @@ def heading_candidates(num: str, text: str):
     for m in re.finditer(rf"(?<![\d.]){esc}(?!\d)", text):
         s, e = m.start(), m.end()
         before = text[max(0, s - 6):s]
-        if before.endswith("(") or re.search(r"(?:per|see|EXC:)\s*$", before):
+        if before.endswith("(") or re.search(r"(?:per|see|also|EXC:)\s*$", before):
             continue
         after = text[e:e + 40]
         line_start = s == 0 or text[s - 1] == "\n"
@@ -181,7 +202,9 @@ def main():
         # from the first indexed one to the last (+1 for the final section).
         first, last = needed_pages[0], min(needed_pages[-1] + 1, n_pages)
         for p in range(first, last + 1):
-            page_texts[p] = page_column_text(pdf.pages[p - 1])
+            pg = pdf.pages[p - 1]
+            page_texts[p] = page_column_text(pg)
+            pg.close()  # release pdfplumber's per-page cache (memory grows unbounded otherwise)
             if (p - first) % 100 == 0:
                 print(f"  ...extracted page {p}/{last} ({time.time() - t0:.0f}s)", file=sys.stderr)
 
