@@ -1,0 +1,108 @@
+{% extends "bcs/base.html" %}
+{% set page = "quick-start" %}
+{% set repo = "https://github.com/kehannan/bcs-ruleschat" %}
+{% block title %}Quick start: BCS Ruleschat{% endblock %}
+{% block description %}Install BCS Ruleschat in VASSAL, connect your AI account, add your rulebooks and ask your first question.{% endblock %}
+{% block path %}quick-start{% endblock %}
+
+{% block main %}
+<header class="wrap b-head">
+  <h1>Quick start</h1>
+  <p class="b-lede">Five steps from download to your first answer. A setup window inside VASSAL does most of it.</p>
+  <div class="b-need">
+    <h2>What you need</h2>
+    <ul>
+      <li><strong>VASSAL and a BCS module</strong><span>Free, from <a href="https://vassalengine.org/">vassalengine.org</a>.</span></li>
+      <li><strong>Your rulebook PDFs</strong><span>The BCS series rules, and the rules for your game.</span></li>
+      <li><strong>An AI account</strong><span>A paid Claude or ChatGPT plan, or an API key.</span></li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap">
+  <ol>
+    <li class="b-step">
+      <span class="b-step-n" aria-hidden="true">1</span>
+      <div class="b-stack b-text">
+        <h2>Download the extension</h2>
+        <p>Get the newest <strong>.vmdx</strong> file. The same file works for every BCS module.</p>
+        <a class="btn btn-primary" href="{{ repo }}/releases">Download the extension</a>
+      </div>
+      <p class="b-note">Tested on a Mac with VASSAL 3.8.1. Windows has not been tested yet.</p>
+    </li>
+    <li class="b-step">
+      <span class="b-step-n" aria-hidden="true">2</span>
+      <div class="b-stack b-text">
+        <h2>Add it to your module</h2>
+        <p>In the VASSAL Module Manager, right-click your BCS module, choose <strong>Add Extension</strong> and pick the file. Repeat for each BCS game you play.</p>
+      </div>
+      <p class="b-note">To update later, add the new file, then right-click the old version and deactivate it.</p>
+    </li>
+    <li class="b-step">
+      <span class="b-step-n" aria-hidden="true">3</span>
+      <div class="b-stack b-text">
+        <h2>Connect your AI</h2>
+        <p>Open the module and accept VASSAL’s warning about custom code. Click <strong>Rules Q&amp;A</strong> on the toolbar, and setup opens.</p>
+        <p>Pick your account. If you need Claude Code or Codex, setup shows you the install command and runs it for you. Then it opens your browser to sign in.</p>
+      </div>
+      <figure class="b-shot">
+        <img src="/static/img/bcs/setup-connect.png" width="1520" height="960" loading="lazy" alt="Setup step 1 of 2, Connect your AI, with choices for a Claude subscription, a ChatGPT subscription or an API key">
+        <figcaption>Step 1 of the setup window</figcaption>
+      </figure>
+    </li>
+    <li class="b-step">
+      <span class="b-step-n" aria-hidden="true">4</span>
+      <div class="b-stack b-text">
+        <h2>Add your rulebooks</h2>
+        <p>Pick the PDFs of the series rules and your game’s rules. You can select several at once. Setup says how many rules it found, and which pages it could not read.</p>
+        <p>Charts can lose their layout. To fix one, click <strong>Rules</strong>, then <strong>Type out charts</strong>, and compare the result with your copy.</p>
+      </div>
+      <figure class="b-shot">
+        <img src="/static/img/bcs/setup-rulebooks.png" width="1520" height="560" loading="lazy" alt="Setup step 2 of 2, Add your rulebooks, showing how many pages and rules were read">
+        <figcaption>Step 2, with a short test file</figcaption>
+      </figure>
+    </li>
+    <li class="b-step">
+      <span class="b-step-n" aria-hidden="true">5</span>
+      <div class="b-stack b-text">
+        <h2>Ask</h2>
+        <p>Type your question and press <strong>Send</strong>. Click a rule number in the answer to open your rulebook at that page.</p>
+        <p>Keep <strong>Send board</strong> ticked for questions about your game. Click <strong>View</strong> to see exactly what will be sent.</p>
+      </div>
+      <ul class="b-ask" aria-label="Example questions">
+        <li>Can an over-stacked unit attack?</li>
+        <li>What are the chances if 1/16 attacks 3/429?</li>
+        <li>Who can advance after a Shock Attack?</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<section class="b-sec alt tight">
+  <div class="wrap">
+    <h2>The three controls by the question box</h2>
+    <div class="b-scroll">
+      <table class="b-table wide" aria-label="Controls next to the question">
+        <thead><tr><th scope="col" style="width: 18%">Control</th><th scope="col" style="width: 46%">What it does</th><th scope="col">Good to know</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Send board</th><td>Sends every counter you can see, with its status.</td><td>Turn it off for a pure rules question.</td></tr>
+          <tr><th scope="row">Save tokens</th><td>Sends part of the rules, and the AI looks up the rest. About half the tokens.</td><td>Turn it off for a tricky question. It can miss a detail.</td></tr>
+          <tr><th scope="row">Draw a box</th><td>Sends only the part of the map you drag over.</td><td>Draw it wide enough to include the HQ. The AI can’t see outside it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="b-sec tight">
+  <div class="wrap">
+    <h2>If something goes wrong</h2>
+    <div class="b-pairs">
+      <div><h3>It can’t find Claude Code or Codex</h3><p>Click <strong>Settings</strong> and enter the full path to the program. VASSAL doesn’t always see where programs are installed.</p></div>
+      <div><h3>A page of my PDF was not read</h3><p>Some rulebook PDFs have damaged text. The extension repairs most of it and names the pages it couldn’t.</p></div>
+      <div><h3>I skipped setup</h3><p>Click <strong>Settings</strong>, then <strong>Setup guide</strong>.</p></div>
+      <div><h3>An answer looks wrong</h3><p>Click the rule number and read the rule. Then ask again with <strong>Save tokens</strong> off.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

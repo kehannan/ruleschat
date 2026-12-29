@@ -1,0 +1,477 @@
+[
+ {
+  "n": 1,
+  "question": "Can a unit in Prepared Defense attack, and what happens to the marker?",
+  "on": {
+   "answer": "The same answer: yes, the marker stays, with the same four ways to lose it, the −1 and the Partial limit. It adds that you should drop the marker before the SNAFU roll if you want a chance at a Full.",
+   "cites": "1.7b, 1.7c, 5.1e",
+   "slip": false,
+   "note": "",
+   "tokens": 112269,
+   "seconds": 14
+  },
+  "off": {
+   "answer": "Yes, and attacking does not remove the marker. It comes off only if you choose, the HQ moves or is Jumped, you get an MSR Blocked marker, or you have no Arty Point left. Attacking costs −1 on the Combat Table, and SNAFU can be no better than Partial.",
+   "cites": "1.7b, 1.7c, 5.1e",
+   "slip": false,
+   "note": "",
+   "tokens": 144593,
+   "seconds": 15
+  },
+  "again": null,
+  "checked": "Checked against the rulebook: 1.7b, 1.7c, the Combat Table modifiers and the Fatigue Increase Table. Not checked: the advice on advances and retreats after the attack."
+ },
+ {
+  "n": 2,
+  "question": "How long can a Safe Path be?",
+  "on": {
+   "answer": "Command Radius + 5 hexes, counting both end hexes, with what does and doesn't block the path. It ends: “Danger Forward's special rules don't change any of this.”",
+   "cites": "1.9a to 1.9g",
+   "slip": true,
+   "note": "The last line is wrong. DF 2.2b gives the 82 Abn an infinite Command Radius, and the length depends on it.",
+   "tokens": 35971,
+   "seconds": 7
+  },
+  "off": {
+   "answer": "Command Radius + 5 hexes, counting both end hexes. In Danger Forward the 82 Abn has an infinite Command Radius, so it reads the length there as unlimited, and says that is its own reading.",
+   "cites": "1.9b, DF 2.2b",
+   "slip": false,
+   "note": "",
+   "tokens": 144558,
+   "seconds": 8
+  },
+  "again": {
+   "answer": "Command Radius + 5 hexes. It now adds that the 82 Abn's Command Radius is infinite in Danger Forward, so it reads its Safe Paths as having no length limit.",
+   "cites": "1.9b, DF 2.2b",
+   "slip": false,
+   "note": "Fixed.",
+   "tokens": 41268,
+   "seconds": 8
+  },
+  "checked": "Checked against the rulebook: 1.9a to 1.9g and DF 2.2b."
+ },
+ {
+  "n": 3,
+  "question": "Do enemy ZOCs block my MSR?",
+  "on": {
+   "answer": "The same answer, with the same exception for the HQ's hex. It lists three Danger Forward exceptions: beach hexes, the 82 Abn and Task Force Fargo.",
+   "cites": "3.1a, 3.1c, 4.3c, DF 2.1c, 2.2b, 2.4",
+   "slip": false,
+   "note": "",
+   "tokens": 35351,
+   "seconds": 13
+  },
+  "off": {
+   "answer": "Yes. A hex with an EZOC is not Legal, so the MSR can't run through it. A friendly unit cancels the EZOC only in the HQ's own hex. It gives the −3 for trains off the map, then MSR Blocked, and the Danger Forward beach exception.",
+   "cites": "3.1a, 3.1c, DF 2.1c",
+   "slip": false,
+   "note": "",
+   "tokens": 144566,
+   "seconds": 15
+  },
+  "again": null,
+  "checked": "Checked against the rulebook: 3.1, 3.1a, 3.1c, 4.3b, 4.3c, DF 2.1c, 2.2b and 2.4."
+ },
+ {
+  "n": 4,
+  "question": "What happens to a unit outside its HQ's Command Radius?",
+  "on": {
+   "answer": "The same answer and the same step losses, limits and Danger Forward exceptions.",
+   "cites": "1.4d, 1.4e, 3.6a, 1.7d",
+   "slip": false,
+   "note": "",
+   "tokens": 72049,
+   "seconds": 16
+  },
+  "off": {
+   "answer": "It works normally but takes Isolation losses of 1 to 3 steps, can't use Prepared Defense, and must work its way back. If it began the phase out, it also can't spot, Jump, or end where it blocks an enemy's only MSR. Lists the Danger Forward exceptions.",
+   "cites": "1.4d, 1.4e, 3.6a",
+   "slip": false,
+   "note": "",
+   "tokens": 144568,
+   "seconds": 13
+  },
+  "again": null,
+  "checked": "Checked against the rulebook: 1.4d, 1.4e, 1.7d, the Isolation chart, DF 2.2b and 2.4. Not checked: the victory point details."
+ },
+ {
+  "n": 5,
+  "question": "How many Fire Events does a unit get in one activation?",
+  "on": {
+   "answer": "The same answer, with the same reading of Second Activations, also marked as its own.",
+   "cites": "1.6a to 1.6f",
+   "slip": false,
+   "note": "",
+   "tokens": 34749,
+   "seconds": 10
+  },
+  "off": {
+   "answer": "Two with a Full or Partial SNAFU, none with a Fail. Engagements, Attacks by Fire, Shock Attacks and Recons use one each. It reads a Second Activation as giving two fresh ones, and says the rules don't state that.",
+   "cites": "1.6a to 1.6f",
+   "slip": false,
+   "note": "",
+   "tokens": 144565,
+   "seconds": 11
+  },
+  "again": null,
+  "checked": "Checked against the rulebook: 1.6a to 1.6f and the STOPPED/FINISHED chart. Not checked: the reading of Second Activations, which the rules leave open."
+ },
+ {
+  "n": 6,
+  "question": "Can an over-stacked unit attack?",
+  "on": {
+   "answer": "The same answer and the same way out. It mentions the penalty on defense without the number.",
+   "cites": "4.2b, 5.1c, 5.1i, 1.6c",
+   "slip": false,
+   "note": "",
+   "tokens": 35630,
+   "seconds": 8
+  },
+  "off": {
+   "answer": "No. It can be neither the Attack unit nor an Assist, and can't use Fire Events. Move units out first. An over-stacked hex can still defend, at −2.",
+   "cites": "4.2b, 5.1c, 5.1i, 1.6c",
+   "slip": false,
+   "note": "",
+   "tokens": 144564,
+   "seconds": 10
+  },
+  "again": null,
+  "checked": "Checked against the rulebook: 4.2, 4.2b, 4.2c, 5.1c, 1.6c and the −2 in the Combat Table modifiers. Not checked: the wording of 5.1i."
+ },
+ {
+  "n": 7,
+  "question": "When do I have to stop next to an enemy unit?",
+  "on": {
+   "answer": "The same answer. It adds the other things that stop a unit: STOP terrain, Traffic and Engagement Zones.",
+   "cites": "4.3b, 4.3d, 4.4a, 4.5a",
+   "slip": false,
+   "note": "",
+   "tokens": 71576,
+   "seconds": 11
+  },
+  "off": {
+   "answer": "Leg and Truck units stop in any EZOC. Tac units stop only in an AV ZOC, and may break free by winning a Stopping Engagement. HQs, trains, Screen units and Unprepared units have no ZOC.",
+   "cites": "4.3b, 4.3d, 4.4a",
+   "slip": false,
+   "note": "",
+   "tokens": 144562,
+   "seconds": 15
+  },
+  "again": null,
+  "checked": "Checked against the rulebook: 4.3a to 4.3f, 4.4, 4.4a, 4.4b and 4.6d. Not checked: 4.5a, and the “Save tokens off” answer's note on Italian Static units."
+ },
+ {
+  "n": 8,
+  "question": "Can I drop a Support unit so that it moves on its own?",
+  "on": {
+   "answer": "The same answer, and it also says the chart is missing.",
+   "cites": "1.5b, 1.5c, 1.5f, 1.5i, 2.3a",
+   "slip": false,
+   "note": "",
+   "tokens": 111706,
+   "seconds": 15
+  },
+  "off": {
+   "answer": "No. Dropping Support only takes it from the Host. To move the unit, take it out of Support in the Assignment Phase. Support-Only units can never leave. It says it doesn't have the Assignment Procedure Chart.",
+   "cites": "1.5b, 1.5c, 1.5f, 1.5i",
+   "slip": false,
+   "note": "",
+   "tokens": 144569,
+   "seconds": 11
+  },
+  "again": null,
+  "checked": "Checked against the rulebook: 1.5b, 1.5c, 1.5f, 1.5i, 1.2a and 2.3a. Not checked: the Assignment Procedure Chart, and the 753 Arm Bn's counter."
+ },
+ {
+  "n": 9,
+  "question": "What does being Mixed do to a Formation's SNAFU roll?",
+  "on": {
+   "answer": "The same −2, the same marker rule and the same odds.",
+   "cites": "3.2c, 3.2d",
+   "slip": false,
+   "note": "",
+   "tokens": 67355,
+   "seconds": 11
+  },
+  "off": {
+   "answer": "−2 in all: −1 for Mixed and −1 for the Coordination marker, which stays while the Formation is Mixed. The plugin's calculator gives 16.7% Fail, 55.6% Partial and 27.8% Full.",
+   "cites": "3.2c, 3.2d",
+   "slip": false,
+   "note": "",
+   "tokens": 289653,
+   "seconds": 13
+  },
+  "again": null,
+  "checked": "Checked against the rulebook: 3.2c and 3.2d. The odds are the plugin's own calculation. Not checked: the “Save tokens off” answer's note on which Danger Forward Formations are Buddies."
+ },
+ {
+  "n": 10,
+  "question": "Is a Second Activation automatic if the first one succeeded?",
+  "on": {
+   "answer": "The same answer. It adds that you can still try after a Fail SNAFU.",
+   "cites": "2.5d to 2.5i",
+   "slip": false,
+   "note": "",
+   "tokens": 70416,
+   "seconds": 11
+  },
+  "off": {
+   "answer": "No. Roll one die, +1 if Fresh, and equal or beat the Activation Roll on the HQ. Not possible at Fatigue Level 4 or after a Recovery.",
+   "cites": "2.5d to 2.5i",
+   "slip": false,
+   "note": "",
+   "tokens": 144568,
+   "seconds": 8
+  },
+  "again": null,
+  "checked": "Checked against the rulebook: 2.5d to 2.5i."
+ },
+ {
+  "n": 11,
+  "question": "An enemy tank battalion moves next to my HQ. What happens?",
+  "on": {
+   "answer": "The same answer and the same effects of a Jump. It advises putting a combat unit in the HQ's hex.",
+   "cites": "3.1a, 4.7, 4.7d, 4.7e, 4.7f",
+   "slip": false,
+   "note": "",
+   "tokens": 108857,
+   "seconds": 20
+  },
+  "off": {
+   "answer": "Nothing right away: an HQ can't be attacked. The tank's EZOC can break your MSR unless a friendly unit is in the HQ's hex. If the tank enters the hex, the HQ is Jumped and retreats at least 3 hexes.",
+   "cites": "5.0b, 3.1a, 4.7d, 4.7e",
+   "slip": false,
+   "note": "",
+   "tokens": 144569,
+   "seconds": 20
+  },
+  "again": null,
+  "checked": "Checked against the rulebook: 5.0b, 3.1, 3.1a, 3.1c, 4.3b, 4.3d and 4.7d to 4.7i. Not checked: 4.5a and 4.8."
+ },
+ {
+  "n": 12,
+  "question": "Can Combat Trains move twice in a turn?",
+  "on": {
+   "answer": "The same yes, for the same reason and with the same cost.",
+   "cites": "4.7b, 4.7c, 3.0",
+   "slip": true,
+   "note": "It contradicts itself: first it says once in each Activities Phase, later that no rule limits the number.",
+   "tokens": 75590,
+   "seconds": 14
+  },
+  "off": {
+   "answer": "Yes. They can move in each Activities Phase, so in both the first and the Second Activation. Moving flips them to Ghost, and recovering takes a phase without moving.",
+   "cites": "4.7b, 4.7c, 3.0",
+   "slip": false,
+   "note": "",
+   "tokens": 144564,
+   "seconds": 14
+  },
+  "again": {
+   "answer": "Yes, in each Activation the Formation gets. It says once that the rules set no limit, and that one placement per Activities step is all you need.",
+   "cites": "4.7b, 4.7c, 3.0",
+   "slip": false,
+   "note": "The contradiction is gone. Nothing in 0.9.4 was aimed at it, so that may be chance.",
+   "tokens": 83463,
+   "seconds": 15
+  },
+  "checked": "Checked against the rulebook: 4.7b, 4.7c and 4.7h. Not checked: step i of 3.0, on repeating the sequence."
+ },
+ {
+  "n": 13,
+  "question": "Who can advance after a Shock Attack?",
+  "on": {
+   "answer": "The same answer.",
+   "cites": "5.6a, 5.1m, 5.1n",
+   "slip": true,
+   "note": "It leaves out that a defender can hold the hex, through Prepared Defense, Key Terrain or the Danger Forward beach rule, so that nobody advances.",
+   "tokens": 36712,
+   "seconds": 9
+  },
+  "off": {
+   "answer": "Only the Attack unit, and it must. Shock Attacks have no Assists. It also says when nobody advances, such as when an Allied unit on a beach takes a step loss instead of retreating.",
+   "cites": "5.6a, 5.1m, 5.1n, DF 2.1b",
+   "slip": false,
+   "note": "",
+   "tokens": 144565,
+   "seconds": 13
+  },
+  "again": {
+   "answer": "Only the Attack unit, and it must. It ends: “The Danger Forward special rules I have don't change any of this.”",
+   "cites": "5.6a, 5.1m, 5.1n",
+   "slip": true,
+   "note": "Still there. Allied units on a beach take a step loss instead of retreating [DF 2.1b], so nobody advances if they survive. It had that rule and didn't connect it.",
+   "tokens": 42012,
+   "seconds": 12
+  },
+  "checked": "Checked against the rulebook: 5.6a to 5.6d, 5.1m to 5.1o, 5.1d, 6.1b, the Combat Table and DF 2.1b. Not checked: which Danger Forward terrain counts as Key Terrain."
+ },
+ {
+  "n": 14,
+  "question": "Can the same hex be barraged twice?",
+  "on": {
+   "answer": "The same answer and the same reading, also marked as its own.",
+   "cites": "5.4d, 5.4a",
+   "slip": true,
+   "note": "It cites the Urban exception as 6.1c iii. It is 6.1b iii.",
+   "tokens": 70665,
+   "seconds": 12
+  },
+  "off": {
+   "answer": "Not in the same Activation: one Destruction or one Suppression Barrage. Attacks by Fire don't count. It says the rules don't settle whether a Second Activation starts fresh, and reads it as yes.",
+   "cites": "5.4d, 5.4a, 6.1b iii",
+   "slip": false,
+   "note": "",
+   "tokens": 144561,
+   "seconds": 13
+  },
+  "again": {
+   "answer": "Not in the same Activation. This time it reads a Second Activation as not starting fresh, the opposite of the first run. It marks both as its own reading.",
+   "cites": "5.4d, 5.4a",
+   "slip": true,
+   "note": "Still there. It again cites 6.1c iii for 6.1b iii.",
+   "tokens": 77262,
+   "seconds": 12
+  },
+  "checked": "Checked against the rulebook: 5.4d, 5.4h and 6.1b iii. Not checked: 5.4a and the Naval Gunfire limits in DF 2.3."
+ },
+ {
+  "n": 15,
+  "question": "What do I need to make a Shock Attack?",
+  "on": {
+   "answer": "The same checklist, and it does include the One-hex Movement limit.",
+   "cites": "5.1c, 5.1m, 5.1n, 4.1f",
+   "slip": false,
+   "note": "",
+   "tokens": 68453,
+   "seconds": 15
+  },
+  "off": {
+   "answer": "One Tac unit that is Shock Attack-capable, not STOPPED, with 1 MP and 1 Fire Event left, against a hex with no AV that costs 3 MPs or less and is in an OBJ Zone.",
+   "cites": "5.1c, 5.1m, 5.1n",
+   "slip": true,
+   "note": "It leaves out that a unit can't use One-hex Movement to make a Shock Attack [4.1f].",
+   "tokens": 144559,
+   "seconds": 13
+  },
+  "again": null,
+  "checked": "Checked against the rulebook: 5.1c, 5.1m to 5.1o, 4.1f, the Unit Capabilities Chart and the Combat Table modifiers. Not checked: 3.3a, and the “Save tokens off” answer's Danger Forward terrain costs."
+ },
+ {
+  "n": 16,
+  "question": "How does a Formation recover Fatigue?",
+  "on": {
+   "answer": "The same answer, steps and limits.",
+   "cites": "3.7a to 3.7d",
+   "slip": false,
+   "note": "",
+   "tokens": 74723,
+   "seconds": 13
+  },
+  "off": {
+   "answer": "With a Recovery Activation, which needs a Complete MSR and has no SNAFU roll, or by turning a Fail into one with a Failure Flip. One level per turn, never back to Fresh, and no Second Activation.",
+   "cites": "3.7a to 3.7d",
+   "slip": false,
+   "note": "",
+   "tokens": 144564,
+   "seconds": 16
+  },
+  "again": null,
+  "checked": "Checked against the rulebook: 3.7a to 3.7d, 2.4e, 2.5f, 2.5g and 6.4c. Not checked: the “Save tokens off” answer's reading on the 82 Abn, which it marks as its own."
+ },
+ {
+  "n": 17,
+  "question": "What happens to a unit that has to retreat off the map edge?",
+  "on": {
+   "answer": "The same main answer. It adds that Danger Forward doesn't say whether an Allied beach counts as an Entry Area.",
+   "cites": "5.5h, 2.1d, 2.1e",
+   "slip": true,
+   "note": "Danger Forward does say so: a Beach hex is treated as an Entry Area [DF 2.1b]. It also misses the beach step-loss rule in the same paragraph.",
+   "tokens": 75402,
+   "seconds": 11
+  },
+  "off": {
+   "answer": "It isn't destroyed. It comes back next turn as a reinforcement at a friendly-controlled Entry Area on the same map edge. It adds that Allied units on a beach take a step loss instead of retreating.",
+   "cites": "5.5h, 2.1d, DF 2.1b",
+   "slip": false,
+   "note": "",
+   "tokens": 144566,
+   "seconds": 12
+  },
+  "again": {
+   "answer": "It comes back next turn at a friendly-controlled Entry Area on the same map edge. It now adds that Allied units on a beach take a step loss instead of retreating.",
+   "cites": "5.5h, DF 2.1b",
+   "slip": false,
+   "note": "Fixed.",
+   "tokens": 84307,
+   "seconds": 11
+  },
+  "checked": "Checked against the rulebook: 5.5h, 2.1d, 2.1e, 2.1f, 6.3b, 6.3c and DF 2.1b."
+ },
+ {
+  "n": 18,
+  "question": "What does a Traffic marker do to a truck unit that moves along the road?",
+  "on": {
+   "answer": "The same answer.",
+   "cites": "4.0d, 3.5, 4.1c",
+   "slip": false,
+   "note": "",
+   "tokens": 69399,
+   "seconds": 15
+  },
+  "off": {
+   "answer": "It stops the truck as it enters the hex, road or not, at no extra MP cost. A full hex can't be entered at all. Markers come off in the Clean Up Phase.",
+   "cites": "4.0d, 3.5",
+   "slip": false,
+   "note": "",
+   "tokens": 144569,
+   "seconds": 13
+  },
+  "again": null,
+  "checked": "Checked against the rulebook: 4.0d, 4.0e, 3.5, 4.2b and the STOPPED/FINISHED chart. Not checked: the “Save tokens off” answer's Danger Forward terrain costs."
+ },
+ {
+  "n": 19,
+  "question": "Can a Screen unit be attacked?",
+  "on": {
+   "answer": "The same answer.",
+   "cites": "5.0c, 4.6a, 4.6b, 5.2c",
+   "slip": false,
+   "note": "",
+   "tokens": 35435,
+   "seconds": 7
+  },
+  "off": {
+   "answer": "No attacks and no barrages, but AV units can Engage it. “Both Loss” becomes a 3-hex retreat. Deployed Leg units can push it back by entering its hex.",
+   "cites": "5.0c, 4.6a, 4.6b",
+   "slip": false,
+   "note": "",
+   "tokens": 144559,
+   "seconds": 9
+  },
+  "again": null,
+  "checked": "Checked against the rulebook: 5.0c, 5.2c, 4.6, 4.6a and 4.6b. Not checked: optional rule 5.2f, and which Danger Forward units are Recon."
+ },
+ {
+  "n": 20,
+  "question": "How do I bring a dead battalion back with replacements?",
+  "on": {
+   "answer": "The same answer and steps. For a destroyed Formation it says correctly that dead units keep partial rebuilding and return with its reinforcements. It doesn't mention the halved Repls.",
+   "cites": "2.2a to 2.2e, 6.2b, 6.2d",
+   "slip": false,
+   "note": "",
+   "tokens": 101208,
+   "seconds": 13
+  },
+  "off": {
+   "answer": "Give it one Repl of the right kind in the Reinforcement Phase. With a Complete MSR it returns with 1 step in or next to its HQ's hex, otherwise it waits off the map. It adds that scenarios 5.2 and 5.3 halve the Repls.",
+   "cites": "2.2a to 2.2e",
+   "slip": true,
+   "note": "It says the rules are unclear on whether rebuilding a unit brings back a destroyed Formation. 6.2c covers it: only units that arrive later do.",
+   "tokens": 144565,
+   "seconds": 16
+  },
+  "again": null,
+  "checked": "Checked against the rulebook: 2.2a to 2.2e, 6.2b to 6.2d and the halved Repls in both scenarios. Not checked: 1.1g."
+ }
+]

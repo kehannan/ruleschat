@@ -1,0 +1,105 @@
+{% extends "bcs/base.html" %}
+{% set page = "home" %}
+{% set repo = "https://github.com/kehannan/bcs-ruleschat" %}
+{% block title %}BCS Ruleschat: rules answers inside VASSAL{% endblock %}
+{% block description %}A free VASSAL extension that answers Battalion Combat Series rules questions from your own rulebooks, with rule numbers.{% endblock %}
+{% block path %}{% endblock %}
+
+{% block main %}
+<header class="wrap b-hero">
+  <div class="b-two">
+    <div class="b-stack">
+      <h1>Ask a BCS rules question without leaving the map.</h1>
+      <p class="b-lede">BCS Ruleschat is a free VASSAL extension for the Battalion Combat Series. It reads your rulebooks and your board, and answers with the rule numbers.</p>
+      <div class="b-btns">
+        <a class="btn btn-primary" href="{{ repo }}/releases">Download the extension</a>
+        <a class="btn btn-ghost" href="quick-start">Read the quick start</a>
+      </div>
+      <p class="b-small">One file for every BCS module. Uses your own Claude or ChatGPT account.</p>
+    </div>
+    <figure>
+      <div class="b-chat">
+        <div class="b-chat-bar">BCS Ruleschat</div>
+        <div class="b-chat-body">
+          <p class="q">Can a unit in Prepared Defense attack, and what happens to the marker?</p>
+          <p><strong>Yes, and attacking does not remove the marker.</strong> It comes off only if you choose, the HQ moves or is Jumped, you get an MSR Blocked marker, or you have no Arty Point left. <span class="cite">1.7b</span> <span class="cite">1.7c</span></p>
+          <p>Attacking costs −1 on the Combat Table, and SNAFU can be no better than Partial. <span class="cite">5.1e</span></p>
+          <p class="b-mono">14 s · 112,269 tokens in</p>
+        </div>
+      </div>
+      <figcaption>Shortened from <a href="evals">question 1 of the evals</a>. In the plugin, clicking a rule number opens your rulebook at that page.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="b-sec alt">
+  <div class="wrap b-two">
+    <div class="b-stack b-text">
+      <h2>It knows what is on your board</h2>
+      <p>Tick <strong>Send board</strong> and the question goes out with every counter you can see: where it is, its steps, fatigue and formation. Select counters to say which ones you mean.</p>
+      <p>To ask about one fight, click <strong>Draw a box</strong> and drag on the map. Only that part is sent.</p>
+      <p>Danger Forward and Arracourt also have every unit value and the terrain of every hex built in. In other games the AI reads values off the counters, and you describe the terrain.</p>
+    </div>
+    <figure class="b-shot">
+      <img src="/static/img/bcs/draw-a-box.jpg" width="900" height="660" alt="Arracourt map in VASSAL with a pink box drawn around three American counters near Chambrey">
+      <figcaption>A box drawn on the Arracourt map. Three counters go with the question.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="b-sec">
+  <div class="wrap b-two top">
+    <div class="b-stack b-text">
+      <h2>The dice math is worked out in code</h2>
+      <p>AI models make arithmetic mistakes. So the AI only decides which modifiers apply. The extension adds them up, reads the v2.0 table and works out the exact chances.</p>
+      <p>It covers Regular and Shock Attacks, Engagements, Barrages, Attacks by Fire, SNAFU, Second Activation and Fatigue rolls. The worksheet is shown under each answer, so you can check the inputs.</p>
+    </div>
+    <div class="b-stack">
+      <p><strong>Regular Attack at +3</strong><br>Attacker 8: Action Rating 4, Suppression +2, Assist +1, Double OBJ Zone +1<br>Defender 5: Action Rating 3, Prepared Defense +1, terrain +1</p>
+      <div class="b-scroll">
+        <table class="b-table" aria-label="Combat Table worksheet">
+          <thead><tr><th scope="col">Dice show</th><th scope="col">Chance</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2 to 3</th><td>8.3%</td><td>Attacker loses 1 step</td></tr>
+            <tr><th scope="row">4 to 7</th><td>50.0%</td><td>Both sides lose 1 step, defender holds</td></tr>
+            <tr><th scope="row">8 to 9</th><td>25.0%</td><td>Defender loses 1 step and retreats</td></tr>
+            <tr><th scope="row">10 to 12</th><td>16.7%</td><td>Defender loses 2 steps and retreats</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="b-sec alt">
+  <div class="wrap b-stack b-text b-acct">
+    <h2>Your account, your rulebooks</h2>
+    <p>There is no Ruleschat server and nothing to sign up for. You add the rulebook PDFs you own, and questions go from your computer straight to the AI you pick.</p>
+    <div class="b-scroll">
+      <table class="b-table wide" aria-label="Ways to connect an AI">
+        <thead><tr><th scope="col">Connect with</th><th scope="col">What you need</th><th scope="col">What it uses</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Claude subscription</th><td>A paid Claude plan and Claude Code, a free program</td><td>Your Claude plan</td></tr>
+          <tr><th scope="row">ChatGPT subscription</th><td>A ChatGPT plan that includes Codex, a free program</td><td>Your ChatGPT plan</td></tr>
+          <tr><th scope="row">Anthropic or OpenAI API key</th><td>A key from the Claude Console or the OpenAI platform</td><td>Billed by them for each question</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The extension never sees your password. An API key is saved only on your computer. Counters hidden from you in the game are never sent.</p>
+  </div>
+</section>
+
+<section class="b-sec">
+  <div class="wrap b-two">
+    <div class="b-stack b-text">
+      <h2>Tested on {{ summary.total }} rules questions</h2>
+      <p>The main answer was right on all {{ summary.total }}. With <strong>Save tokens</strong> on, {{ summary.on.slips }} answers had a slip in the details. With it off, {{ summary.off.slips }} did. Every question, answer and slip is listed.</p>
+      <a class="btn btn-ghost" href="evals">See the evals</a>
+    </div>
+    <div>
+      <p class="b-big">{{ summary.total }} of {{ summary.total }}</p>
+      <p>main answers right, checked by Claude against the v2.0 rules</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

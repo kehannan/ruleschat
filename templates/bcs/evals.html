@@ -1,0 +1,106 @@
+{% extends "bcs/base.html" %}
+{% set page = "evals" %}
+{% set repo = "https://github.com/kehannan/bcs-ruleschat" %}
+{% block title %}Evals: BCS Ruleschat{% endblock %}
+{% block description %}20 BCS rules questions, each answered two ways, with every answer and slip listed.{% endblock %}
+{% block path %}evals{% endblock %}
+
+{% block main %}
+{% macro answer(a, title) %}
+<div class="b-stack">
+  <h3>{{ title }}</h3>
+  <p>{{ a.answer }}</p>
+  <p class="b-mono b-cites">{{ a.cites }}</p>
+  {% if a.slip %}<p class="b-slip"><strong>Slip.</strong> {{ a.note }}</p>{% endif %}
+  <p class="b-mono">{{ "{:,}".format(a.tokens) }} tokens in, {{ a.seconds }} s</p>
+</div>
+{% endmacro %}
+<header class="wrap b-head">
+  <h1 style="max-width: 17ch">All {{ summary.total }} main answers were right. Some details slipped.</h1>
+  <p class="b-lede">We asked {{ summary.total }} BCS rules questions twice: once with <strong>Save tokens</strong> on, where the AI looks rules up, and once with it off, where the whole rulebook goes along.</p>
+</header>
+
+<section class="b-sec alt tight">
+  <div class="wrap b-two top">
+    <div class="b-scroll">
+      <table class="b-table num" aria-label="Results with Save tokens on and off">
+        <thead><tr><td></td><th scope="col">Save tokens on</th><th scope="col">Save tokens off</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Main answer right</th><td class="n">{{ summary.total }} of {{ summary.total }}</td><td class="n">{{ summary.total }} of {{ summary.total }}</td></tr>
+          <tr><th scope="row">Answers with a slip in a detail</th><td class="n">{{ summary.on.slips }}</td><td class="n">{{ summary.off.slips }}</td></tr>
+          <tr><th scope="row">Tokens in, average</th><td class="n">{{ "{:,}".format(summary.on.tokens) }}</td><td class="n">{{ "{:,}".format(summary.off.tokens) }}</td></tr>
+          <tr><th scope="row">Time, average</th><td class="n">{{ summary.on.seconds }} s</td><td class="n">{{ summary.off.seconds }} s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="b-stack b-bars">
+      <h2>Save tokens uses {{ summary.fewer_pct }}% fewer tokens</h2>
+      <div class="b-bar"><div><span>Save tokens on</span><strong>{{ "{:,}".format(summary.on.tokens) }}</strong></div><i class="on" style="width: {{ summary.bar_pct }}%"></i></div>
+      <div class="b-bar"><div><span>Save tokens off</span><strong>{{ "{:,}".format(summary.off.tokens) }}</strong></div><i></i></div>
+      <p class="b-small">Average tokens in for each question. Save tokens is on by default. Turn it off for a tricky question.</p>
+    </div>
+  </div>
+</section>
+
+<section class="b-sec tight">
+  <div class="wrap">
+    <div class="b-qhead">
+      <div class="b-stack b-text" style="gap: 10px">
+        <h2>Every question and answer</h2>
+        <p>Open a question to read both answers and what was checked.</p>
+      </div>
+      <div class="b-filter" hidden>
+        <button type="button" data-only="0" aria-pressed="true">All {{ summary.total }}</button>
+        <button type="button" data-only="1" aria-pressed="false">With a slip ({{ summary.with_slip }})</button>
+      </div>
+    </div>
+    <div class="b-qs">
+      {% for row in rows %}
+      <details{% if row.on.slip or row.off.slip %} data-slip{% endif %}>
+        <summary><span><span class="t">{{ row.n }}. {{ row.question }}</span><span class="b-tag">{% if row.on.slip and row.off.slip %}Slip both ways{% elif row.on.slip %}Slip with Save tokens on{% elif row.off.slip %}Slip with Save tokens off{% else %}Right both ways{% endif %}</span></span></summary>
+        <div class="b-ans">
+          <div class="b-two top">{{ answer(row.on, "Save tokens on") }}{{ answer(row.off, "Save tokens off") }}</div>
+          {% if row.again %}
+          <div class="b-stack b-again">
+            <h3>Asked again with version 0.9.4, Save tokens on</h3>
+            <p>{{ row.again.answer }}</p>
+            <p class="b-mono b-cites">{{ row.again.cites }}</p>
+            <p class="b-result">{{ row.again.note }}</p>
+            <p class="b-mono">{{ "{:,}".format(row.again.tokens) }} tokens in, {{ row.again.seconds }} s</p>
+          </div>
+          {% endif %}
+          <p class="b-checked">{{ row.checked }}</p>
+        </div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="b-sec tight">
+  <div class="wrap">
+    <h2>How it was tested</h2>
+    <div class="b-pairs">
+      <div><h3>The run</h3><p>Each question was asked once each way on December 29, 2026, with version 0.9.3 and Claude Opus. Danger Forward’s rules were loaded, and no board was sent.</p></div>
+      <div><h3>The verdicts</h3><p>Claude checked each answer against the BCS v2.0 rules and charts and the Danger Forward rules. No second player has reviewed the verdicts.</p></div>
+      <div><h3>The repeat</h3><p>The {{ summary.again_total }} questions that slipped with Save tokens on were asked again with version 0.9.4. In {{ summary.again_fixed }} of the {{ summary.again_total }}, the slip was gone.</p></div>
+      <div><h3>What it can’t show</h3><p>Answers vary from run to run, so {{ summary.total }} questions asked once is a small test. ChatGPT models and questions about a board have not been tested yet.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    const box = document.querySelector('.b-filter'), list = document.querySelector('.b-qs');
+    box.hidden = false;
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      list.classList.toggle('only', b.dataset.only === '1');
+      box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    });
+  })();
+</script>
+{% endblock %}
