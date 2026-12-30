@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 {# Page links here are relative on purpose: the site is served at /bcs/ and at
    the root of bcs.ruleschat.com (see app/api/bcs.py). #}
-{% set repo = "https://github.com/kehannan/bcs-ruleschat" %}
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -13,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="/static/css/site-design-system.css?v=20261030">
-    <link rel="stylesheet" href="/static/css/bcs.css?v=20261229">
+    <link rel="stylesheet" href="/static/css/bcs.css?v=20261230">
   </head>
   <body class="b">
     <nav class="b-nav" aria-label="Main">
@@ -23,7 +22,6 @@
           <a href="./"{% if page == 'home' %} aria-current="page"{% endif %}>Home</a>
           <a href="quick-start"{% if page == 'quick-start' %} aria-current="page"{% endif %}>Quick start</a>
           <a href="evals"{% if page == 'evals' %} aria-current="page"{% endif %}>Evals</a>
-          <a href="{{ repo }}">GitHub</a>
         </div>
       </div>
     </nav>
@@ -31,12 +29,12 @@
     <footer class="b-foot">
       <div class="wrap">
         <div class="b-foot-row">
-          <p>A personal project by Kevin Hannan. Free and open source, under the GNU GPL, version 3. For Advanced Squad Leader, see <a href="https://ruleschat.com">ASL Ruleschat</a>.</p>
+          <p>A personal project by Kevin Hannan. The extension is freeware: free to use, but not to redistribute or modify. For Advanced Squad Leader, see <a href="https://ruleschat.com">ASL Ruleschat</a>.</p>
           <div class="b-links">
             <a href="quick-start">Quick start</a>
             <a href="evals">Evals</a>
-            <a href="{{ repo }}/releases">Download</a>
-            <a href="{{ repo }}/issues">Report a problem</a>
+            <a href="quick-start#download">Download</a>
+            <a href="quick-start#report">Report a problem</a>
           </div>
         </div>
         <p class="b-legal">The Battalion Combat Series is published by Multi-Man Publishing. This project has no affiliation with Multi-Man Publishing or VASSAL, and ships no rulebook text.</p>

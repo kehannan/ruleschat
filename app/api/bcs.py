@@ -5,9 +5,12 @@ Lives at /bcs/ here and is served at bcs.ruleschat.com, where nginx maps / to
 they work under both addresses; the app never routes by host.
 """
 import json
+import os
+import re
 from pathlib import Path
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import FileResponse
 
 from app.templating import templates
 
@@ -15,6 +18,22 @@ router = APIRouter(prefix="/bcs")
 
 # The 20-question comparison of Dec 29, 2026 ("on"/"off" = Save tokens).
 EVALS = json.loads((Path(__file__).resolve().parent.parent / "bcs_evals.json").read_text(encoding="utf-8"))
+
+
+# The plugin is downloaded from here, not GitHub (its repository is private).
+# The files, BcsRuleschat-<version>.vmdx, are kept only on the server, out of
+# this public repository. The newest version is the one offered.
+DOWNLOADS_DIR = Path(os.getenv("BCS_DOWNLOADS_DIR", "data/bcs_downloads"))
+_DOWNLOAD = re.compile(r"BcsRuleschat-(\d+(?:\.\d+)+)\.vmdx")
+
+
+def current_download() -> dict | None:
+    """The newest plugin in DOWNLOADS_DIR, or None while there is none."""
+    plugins = [(m[1], path) for path in DOWNLOADS_DIR.glob("*.vmdx") if (m := _DOWNLOAD.fullmatch(path.name))]
+    if not plugins:
+        return None
+    version, path = max(plugins, key=lambda p: [int(n) for n in p[0].split(".")])
+    return {"version": version, "file": path.name, "mb": f"{path.stat().st_size / 1_000_000:.1f}"}
 
 
 def eval_summary(rows: list) -> dict:
@@ -43,16 +62,28 @@ def eval_summary(rows: list) -> dict:
 SUMMARY = eval_summary(EVALS)
 
 
+def _page(request: Request, template: str, **context):
+    return templates.TemplateResponse(template, {"request": request, "download": current_download(), **context})
+
+
 @router.get("/", name="bcs_home")
 async def bcs_home(request: Request):
-    return templates.TemplateResponse("bcs/home.html", {"request": request, "summary": SUMMARY})
+    return _page(request, "bcs/home.html", summary=SUMMARY)
 
 
 @router.get("/quick-start", name="bcs_quick_start")
 async def bcs_quick_start(request: Request):
-    return templates.TemplateResponse("bcs/quick_start.html", {"request": request})
+    return _page(request, "bcs/quick_start.html")
 
 
 @router.get("/evals", name="bcs_evals")
 async def bcs_evals(request: Request):
-    return templates.TemplateResponse("bcs/evals.html", {"request": request, "rows": EVALS, "summary": SUMMARY})
+    return _page(request, "bcs/evals.html", rows=EVALS, summary=SUMMARY)
+
+
+@router.api_route("/download/{name}", methods=["GET", "HEAD"], name="bcs_download")
+async def bcs_download(name: str):
+    path = DOWNLOADS_DIR / name
+    if not _DOWNLOAD.fullmatch(name) or not path.is_file():
+        raise HTTPException(status_code=404, detail="No such download.")
+    return FileResponse(path, filename=name, media_type="application/octet-stream")

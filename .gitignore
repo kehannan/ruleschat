@@ -238,3 +238,6 @@ data/ask_cases/
 
 # Bug reports from the BCS Ruleschat plugin (players' logs)
 data/bcs_reports/
+
+# The BCS plugin's downloads, kept only on the server (this repository is public)
+data/bcs_downloads/

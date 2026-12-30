@@ -1,6 +1,5 @@
 {% extends "bcs/base.html" %}
 {% set page = "home" %}
-{% set repo = "https://github.com/kehannan/bcs-ruleschat" %}
 {% block title %}BCS Ruleschat: rules answers inside VASSAL{% endblock %}
 {% block description %}A free VASSAL extension that answers Battalion Combat Series rules questions from your own rulebooks, with rule numbers.{% endblock %}
 {% block path %}{% endblock %}
@@ -12,10 +11,14 @@
       <h1>Ask a BCS rules question without leaving the map.</h1>
       <p class="b-lede">BCS Ruleschat is a free VASSAL extension for the Battalion Combat Series. It reads your rulebooks and your board, and answers with the rule numbers.</p>
       <div class="b-btns">
-        <a class="btn btn-primary" href="{{ repo }}/releases">Download the extension</a>
+        {% if download %}
+        <a class="btn btn-primary" href="download/{{ download.file }}">Download the extension</a>
+        {% else %}
+        <span class="b-soon">Download coming soon</span>
+        {% endif %}
         <a class="btn btn-ghost" href="quick-start">Read the quick start</a>
       </div>
-      <p class="b-small">One file for every BCS module. Uses your own Claude or ChatGPT account.</p>
+      <p class="b-small">{% if download %}Version {{ download.version }}, {{ download.mb }} MB. {% endif %}One file for every BCS module. Uses your own Claude or ChatGPT account.</p>
     </div>
     <figure>
       <div class="b-chat">
