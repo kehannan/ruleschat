@@ -21,11 +21,10 @@ EVALS = json.loads((Path(__file__).resolve().parent.parent / "bcs_evals.json").r
 
 
 # The plugin is downloaded from here, not GitHub (its repository is private).
-# The files are kept only on the server, out of this public repository:
-#   BcsRuleschat-<version>.vmdx         the newest version is the one offered
-#   BcsRuleschat-<version>-source.zip   optional; linked beside the same version
+# The files, BcsRuleschat-<version>.vmdx, are kept only on the server, out of
+# this public repository. The newest version is the one offered.
 DOWNLOADS_DIR = Path(os.getenv("BCS_DOWNLOADS_DIR", "data/bcs_downloads"))
-_DOWNLOAD = re.compile(r"BcsRuleschat-(\d+(?:\.\d+)+)(\.vmdx|-source\.zip)")
+_DOWNLOAD = re.compile(r"BcsRuleschat-(\d+(?:\.\d+)+)\.vmdx")
 
 
 def current_download() -> dict | None:
@@ -34,13 +33,7 @@ def current_download() -> dict | None:
     if not plugins:
         return None
     version, path = max(plugins, key=lambda p: [int(n) for n in p[0].split(".")])
-    source = f"BcsRuleschat-{version}-source.zip"
-    return {
-        "version": version,
-        "file": path.name,
-        "mb": f"{path.stat().st_size / 1_000_000:.1f}",
-        "source": source if (DOWNLOADS_DIR / source).is_file() else None,
-    }
+    return {"version": version, "file": path.name, "mb": f"{path.stat().st_size / 1_000_000:.1f}"}
 
 
 def eval_summary(rows: list) -> dict:
