@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}BCS bug reports — Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+  .site .cases-wrap { padding: 56px 0 80px; }
+  .site .cases-header {
+    display: flex; align-items: end; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap;
+    margin-bottom: 28px; padding-bottom: 20px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .site .cases-header h1 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(26px, 3vw, 34px); line-height: 1.1;
+    letter-spacing: -0.01em; text-transform: uppercase;
+    margin: 8px 0 0;
+  }
+  .site .cases-header h1 em { font-style: normal; }
+  .site .cases-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .site .cases-table th {
+    padding: 10px 12px; text-align: left; font-family: var(--mono);
+    font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); font-weight: 500; background: var(--paper-2);
+    white-space: nowrap; border-bottom: 1px solid var(--muted-2);
+  }
+  .site .cases-table td {
+    padding: 10px 12px; color: var(--ink-2); vertical-align: top;
+    border-top: 1px solid var(--hair);
+  }
+  .site .cases-table td.mono { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+  .site .cases-table .empty-row td { text-align: center; color: var(--muted); padding: 32px 12px; }
+  .site .case-block { margin-bottom: 22px; }
+  .site .case-block h2 {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted); font-weight: 500;
+    margin: 0 0 8px;
+  }
+  .site .case-question { font-size: 17px; color: var(--ink); margin: 0; }
+  .site .case-note { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; color: var(--ink); }
+  .site .case-pre {
+    white-space: pre-wrap; word-break: break-word; font-family: var(--mono);
+    font-size: 12px; background: var(--paper-2); padding: 12px; margin: 0;
+    overflow: auto;
+  }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="cases-wrap">
+  <div class="wrap">
+
+    <header class="cases-header">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span>Admin</span><span>·</span><span>BCS bug reports</span></div>
+        <h1>{% if report %}Report <em>{{ report.id }}</em>{% else %}BCS bug <em>reports</em>.{% endif %}</h1>
+      </div>
+      <div>
+        {% if report %}
+        <a href="{{ url_for('admin_bcs_reports') }}" class="btn btn-ghost btn-sm">← All reports</a>
+        {% else %}
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-ghost btn-sm">← Back to admin</a>
+        {% endif %}
+      </div>
+    </header>
+
+    {% if report %}
+    <p class="case-meta">{{ report.created_at[:16].replace('T', ' ') }} UTC · plugin {{ report.plugin_version or '?' }} ·
+      <a href="/api/admin/bcs-reports/{{ report.id }}">Download</a></p>
+    <div class="case-block"><h2>What happened</h2><pre class="case-pre">{{ report.happened }}</pre></div>
+    <div class="case-block"><h2>What they expected</h2><pre class="case-pre">{{ report.expected or '(not filled in)' }}</pre></div>
+    <div class="case-block"><h2>Details and logs</h2><pre class="case-pre">{{ report.details or '(none)' }}</pre></div>
+    {% else %}
+    <table class="cases-table">
+      <thead>
+        <tr><th>Sent (UTC)</th><th>What happened</th><th>Plugin</th></tr>
+      </thead>
+      <tbody>
+        {% for r in reports %}
+        <tr>
+          <td class="mono">{{ r.created_at[:16].replace('T', ' ') }}</td>
+          <td><a href="{{ url_for('admin_bcs_report', report_id=r.id) }}">{{ r.happened | truncate(140) }}</a></td>
+          <td class="mono">{{ r.plugin_version or '?' }}</td>
+        </tr>
+        {% else %}
+        <tr class="empty-row"><td colspan="3">No reports yet. Players send them with "Report a bug" in the plugin.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

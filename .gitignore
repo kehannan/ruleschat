@@ -235,3 +235,6 @@ debug_agentic.jsonl
 
 # Eval cases captured from the VASL extension (saves hold both sides' units)
 data/ask_cases/
+
+# Bug reports from the BCS Ruleschat plugin (players' logs)
+data/bcs_reports/
