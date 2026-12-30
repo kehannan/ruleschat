@@ -1,6 +1,5 @@
 {% extends "bcs/base.html" %}
 {% set page = "quick-start" %}
-{% set repo = "https://github.com/kehannan/bcs-ruleschat" %}
 {% block title %}Quick start: BCS Ruleschat{% endblock %}
 {% block description %}Install BCS Ruleschat in VASSAL, connect your AI account, add your rulebooks and ask your first question.{% endblock %}
 {% block path %}quick-start{% endblock %}
@@ -21,12 +20,19 @@
 
 <div class="wrap">
   <ol>
-    <li class="b-step">
+    <li class="b-step" id="download">
       <span class="b-step-n" aria-hidden="true">1</span>
       <div class="b-stack b-text">
         <h2>Download the extension</h2>
         <p>Get the newest <strong>.vmdx</strong> file. The same file works for every BCS module.</p>
-        <a class="btn btn-primary" href="{{ repo }}/releases">Download the extension</a>
+        {% if download %}
+        <a class="btn btn-primary" href="download/{{ download.file }}">Download the extension</a>
+        {% else %}
+        <span class="b-soon">Download coming soon</span>
+        {% endif %}
+        {% if download %}
+        <p class="b-small">Version {{ download.version }}, {{ download.mb }} MB.{% if download.source %} <a href="download/{{ download.source }}">Source code</a> (.zip){% endif %}</p>
+        {% endif %}
       </div>
       <p class="b-note">Tested on a Mac with VASSAL 3.8.1. Windows has not been tested yet.</p>
     </li>
@@ -102,6 +108,7 @@
       <div><h3>A page of my PDF was not read</h3><p>Some rulebook PDFs have damaged text. The extension repairs most of it and names the pages it couldn’t.</p></div>
       <div><h3>I skipped setup</h3><p>Click <strong>Settings</strong>, then <strong>Setup guide</strong>.</p></div>
       <div><h3>An answer looks wrong</h3><p>Click the rule number and read the rule. Then ask again with <strong>Save tokens</strong> off.</p></div>
+      <div id="report"><h3>Report a problem</h3><p>Click <strong>Report a bug</strong> in the question window or the attack calculator, and say what happened. API keys, email addresses and your user name are not sent.</p></div>
     </div>
   </div>
 </section>
